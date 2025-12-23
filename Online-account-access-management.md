@@ -1,55 +1,15 @@
-## 1. Password Management
+### Acc passwords
 
-Ideal way to store passwords for all accounts would be, of course, to keep remember them, and never write it down in physical or digital form. However as in practice there are so many of them, it's best to use a **password manager** as it store encrypted list of your passwords.
-I prefer **offline** password managers (for example KeePassXC) as storing passwords online doesn't sound safe enough to me.
+#### Strong password's creation
 
-### 1.1. Password Creation
-- Use **strong, unique passwords** for every account.
-- Avoid reused or patterned passwords.
-- Generate passwords using an **offline password manager** (e.g., **KeePassXC**).
+1. Always use strong passwords on all accounts.
+1. Password strenght mostly depends on password's length, then goes everything else.
+1. Never use random() function in any programming language to generate custom password. Preferably use multiple sources of randomness. For example calculate a hash function for some file on your desktop chosen by accident or something, copy some symbols from that hash output, and use them in your password. Another way could be using random password generator. You can also add some letters or symbols of your choice in the middle (or so) in your password. Combine output from all methods above to create your password. You can add more sources and be creative here, just don't use single insecure source like random() function in python.
 
-### 1.2. Password Storage
-- Store passwords in an **encrypted offline database** (e.g., KeePassXC `.kdbx` file).
-- Maintain **three secure backups** of the password database:
-  1. **Local PC** (main access)
-  2. **File server** (controlled environment)
-  3. **Offline media** (e.g., encrypted USB flash drive or offline backup server)
+#### Storing your passwords
 
-### 1.3. Backup Security
-- All backup locations must be **physically controlled** by you.
-- Use **strong encryption algorithms** only (e.g., **AES-256**, **ChaCha20**).
-- **Do not** use deprecated or compromised algorithms such as **3DES**, **MD5**, or **SHA-1**.
-- Some algorithms are cryptographically stronger `AES128` < `AES256` than others.
+If possible memorize your passwords and skip steps below (almost impossible for ordinary humans).
 
----
-
-## 2. Two-Factor Authentication (2FA)
-
-The next step to furthermore increase safety of your offline account is by using 2FA (two factor authentication) methods. However note that if you lose your device you 
-
-### 2.1. Recommended Methods
-- Prefer **open-source and privacy-oriented authenticators**, e.g., **2FAS**, **Aegis Authenticator**, or **AuthenticatorPro**.
-- Avoid cloud-synced or closed-source apps that may leak metadata.
-
-### 2.2. Recovery Codes Management
-- Backup **2FA recovery codes** in a **separate encrypted database** from your password database.
-- This recovery database should be:
-  - Stored in a **local Git repository**
-  - **Version controlled** to prevent accidental loss during modification
-  - Replicated to **two encrypted USB flash drives**
-  - Optionally **pushed to a private GitHub repository** (encrypted content only)
-
----
-
-## 3. Recovery Database Workflow
-
-```mermaid
-flowchart TD
-    A[Generate Recovery Codes] --> B[Store in Encrypted Database]
-    B --> C[Initialize Local Git Repository]
-    C --> D[Commit & Version Control Changes]
-    D --> E[Copy Repo to USB #1]
-    D --> F[Copy Repo to USB #2]
-    E --> G[Push Encrypted Repo to Private GitHub]
-    F --> G
-```
+1. Use password manager, with one strong master password. Keep your master password in memory and write it down on paper (or so) and store it in virtually indestructable and inaccessible location (e.g. safe). Never store your master password in digital form.
+2. Never use online password manager (general server rule: it's not allowed to store passwords in an online database (doesn't matter if it's encypted). When building (or using) server you should only store **SALTED** hashes of your passwords in an online database). Use offline password manager instead.
+3.  Backup your passwords database in multiple secure locations. It could be file server with no access to the internet alongside with portable hard drive or usb flash drive stored in a unreachable and indestructable location (e.g. safe) or multiple such locations.
